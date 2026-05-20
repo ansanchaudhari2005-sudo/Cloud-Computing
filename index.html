@@ -1,0 +1,347 @@
+<!-- ...existing code... -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Portfolio — Single File</title>
+  <meta name="description" content="Personal portfolio — Home, About, Contact in a single file." />
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#111827;
+      --accent:#38bdf8;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+      --container:1100px;
+      --ff: Inter, system-ui, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      background:linear-gradient(180deg,var(--bg),#071029 120%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:16px 20px;background:transparent;position:sticky;top:0;z-index:40;
+    }
+    .logo{display:flex;align-items:center;gap:10px;color:var(--accent);text-decoration:none}
+    .logo svg{width:44px;height:44px;display:block}
+    .nav-list{list-style:none;display:flex;gap:18px;margin:0;padding:0}
+    .nav-list a{color:var(--muted);text-decoration:none;font-weight:600}
+    .nav-list a:hover, .nav-list a[aria-current]{color:var(--accent)}
+    .menu-toggle{display:none;background:none;border:0;color:#fff;font-size:20px}
+
+    /* Header / hero */
+    .site-header{padding:40px 0}
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:center;padding:60px 20px}
+    .hero h1{font-size:2.4rem;color:#fff;margin:0 0 12px}
+    .lead{color:var(--muted);max-width:60ch}
+    .hero-avatar{width:100%;max-width:300px;border-radius:18px;background:var(--glass);padding:18px;display:block}
+
+    /* sections */
+    .section{padding:60px 0}
+    .projects .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+    .card{background:linear-gradient(180deg,var(--card),#0b1220);padding:18px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .card svg{width:100%;border-radius:10px;display:block;margin-bottom:12px}
+    .card h3{margin:8px 0 6px}
+    .card p{color:var(--muted);margin:0 0 8px}
+    .card-cta .link{color:var(--accent);text-decoration:none}
+
+    /* skills */
+    .skills-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+    .skills-list li{background:var(--glass);padding:10px 14px;border-radius:999px;color:var(--muted);font-weight:600}
+
+    /* forms */
+    .contact-form label{display:block;margin-bottom:12px;color:#cfe7ff}
+    .contact-form input,.contact-form textarea{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:#071428;color:#fff;
+    }
+    .form-actions{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+    .form-status{margin-top:10px;color:var(--muted)}
+
+    /* buttons */
+    .btn{
+      display:inline-block;padding:10px 16px;border-radius:999px;background:var(--accent);color:#04202a;text-decoration:none;font-weight:700;border:0;cursor:pointer;
+    }
+    .btn-outline{background:transparent;color:var(--accent);border:1px solid rgba(56,189,248,0.16)}
+    .link{color:var(--accent)}
+
+    /* footer */
+    .site-footer{padding:28px 0;background:transparent;border-top:1px solid rgba(255,255,255,0.02);margin-top:40px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}
+
+    /* about avatar */
+    .about-avatar{width:120px;height:120px;border-radius:14px;margin-right:18px}
+
+    /* layout helpers */
+    .page-header{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+    .timeline{list-style:none;padding:0;margin:0;color:var(--muted)}
+    .hero-ctas{margin-top:12px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr; padding:40px 20px}
+      .hero-right{order:-1;display:flex;justify-content:center}
+      .nav-list{display:none;position:absolute;right:20px;top:64px;background:#071227;padding:12px;border-radius:10px;flex-direction:column}
+      .nav-list.show{display:flex}
+      .menu-toggle{display:block}
+      .footer-inner{flex-direction:column;align-items:flex-start}
+    }
+    /* small tweaks for anchors */
+    :target{scroll-margin-top:88px}
+  </style>
+</head>
+<body>
+  <!-- Inline SVG symbols so no extra files are required -->
+  <svg style="display:none" aria-hidden="true">
+    <defs>
+      <g id="avatarSymbol">
+        <rect rx="20" width="120" height="120" fill="#0b1220"/>
+        <g transform="translate(20,18)" fill="none" stroke="#38bdf8" stroke-width="3">
+          <circle cx="40" cy="26" r="18" stroke="#38bdf8" fill="#071428"/>
+          <path d="M8 86c6-18 20-28 40-28s34 10 40 28" stroke="#60a5fa" fill="none"/>
+        </g>
+      </g>
+      <g id="project1Symbol">
+        <rect width="600" height="360" rx="18" fill="#0b1220"/>
+        <g fill="#071428" stroke="#38bdf8" stroke-width="8">
+          <rect x="28" y="28" width="544" height="304" rx="12" />
+        </g>
+        <text x="40" y="90" fill="#a0e9ff" font-family="sans-serif" font-size="28">Project Preview</text>
+      </g>
+      <g id="project2Symbol">
+        <rect width="600" height="360" rx="18" fill="#071428"/>
+        <circle cx="120" cy="180" r="80" fill="#082033"/>
+        <rect x="240" y="80" width="320" height="200" rx="12" fill="#041420"/>
+        <text x="260" y="140" fill="#6ee7b7" font-family="sans-serif" font-size="22">Java Tool</text>
+      </g>
+      <g id="project3Symbol">
+        <rect width="600" height="360" rx="18" fill="#071430"/>
+        <rect x="40" y="40" width="520" height="280" rx="12" fill="#061726"/>
+        <circle cx="120" cy="160" r="36" fill="#38bdf8"/>
+        <rect x="180" y="120" width="320" height="80" rx="8" fill="#0ea5a5"/>
+        <text x="60" y="320" fill="#a0e9ff" font-family="sans-serif" font-size="20">Cloud Architecture</text>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="site-header container" id="home">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="Homepage">
+        <svg viewBox="0 0 120 120" role="img" aria-hidden="true"><use href="#avatarSymbol"></use></svg>
+        <span style="font-weight:800">My Portfolio</span>
+      </a>
+
+      <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-list">☰</button>
+
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#home" aria-current="page">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-left">
+        <h1>Build modern, accessible web experiences</h1>
+        <p class="lead">I’m a web developer specializing in front‑end, UI/UX and cloud integrations. I design and ship polished, production‑ready websites and apps.</p>
+        <p class="hero-ctas">
+          <a class="btn" href="#about">About Me</a>
+          <a class="btn btn-outline" href="#projects">View Projects</a>
+        </p>
+      </div>
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-avatar" style="max-width:320px;">
+          <svg viewBox="0 0 120 120" role="img"><use href="#avatarSymbol"></use></svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="projects" class="section projects container" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Selected Projects</h2>
+      <div class="project-grid" role="list">
+        <article class="card" role="listitem" aria-labelledby="p1-title">
+          <svg viewBox="0 0 600 360" aria-hidden="true"><use href="#project1Symbol"></use></svg>
+          <h3 id="p1-title">Responsive Portfolio</h3>
+          <p>Modern responsive site with CMS-ready structure and accessibility-first UI.</p>
+          <p class="card-cta"><a href="#about" class="link">Case study →</a></p>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="p2-title">
+          <svg viewBox="0 0 600 360" aria-hidden="true"><use href="#project2Symbol"></use></svg>
+          <h3 id="p2-title">Java Desktop Tool</h3>
+          <p>Cross-platform Java application with a clean UX and unit-tested core.</p>
+          <p class="card-cta"><a href="#about" class="link">Details →</a></p>
+        </article>
+
+        <article class="card" role="listitem" aria-labelledby="p3-title">
+          <svg viewBox="0 0 600 360" aria-hidden="true"><use href="#project3Symbol"></use></svg>
+          <h3 id="p3-title">Cloud Presentation</h3>
+          <p>Architected cloud solution on GCP — design, cost analysis and demo slides.</p>
+          <p class="card-cta"><a href="#about" class="link">Slides →</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section container" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <header class="page-header">
+        <div style="width:120px;height:120px;border-radius:14px;overflow:hidden;background:var(--glass);display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 120 120" class="about-avatar" aria-hidden="true"><use href="#avatarSymbol"></use></svg>
+        </div>
+        <div>
+          <p class="lead">I’m a student and developer focusing on front‑end development, Java applications, and cloud technologies.</p>
+        </div>
+      </header>
+
+      <section class="bio">
+        <h3>Background</h3>
+        <p>I enjoy turning ideas into accessible web experiences. I code with an emphasis on clarity, performance and maintainability. I’m learning cloud platforms and building Java tools to automate workflows.</p>
+      </section>
+
+      <section class="experience">
+        <h3>Experience & Education</h3>
+        <ul class="timeline">
+          <li><strong>2024 — Present:</strong> Building personal projects and studying cloud computing.</li>
+          <li><strong>2022 — 2024:</strong> Coursework in computer science and Java application development.</li>
+        </ul>
+      </section>
+
+      <section class="cta" style="margin-top:18px">
+        <a href="#contact" class="btn">Get In Touch</a>
+      </section>
+    </section>
+
+    <section id="contact" class="section container" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p class="lead">Want to collaborate or have a question? Send a message below.</p>
+
+      <form id="contact-form" class="contact-form" novalidate>
+        <label>
+          Name
+          <input type="text" name="name" id="name" required />
+        </label>
+
+        <label>
+          Email
+          <input type="email" name="email" id="email" required />
+        </label>
+
+        <label>
+          Message
+          <textarea name="message" id="message" rows="6" required></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Send Message</button>
+          <button type="button" id="mailto" class="btn btn-outline">Email Me</button>
+        </div>
+
+        <p id="form-status" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-inner">
+      <p>© 2026 My Portfolio — Built with HTML, CSS & JS</p>
+      <p><a href="#contact" class="link">Contact</a> · <a href="#about" class="link">About</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // minimal interactivity: mobile menu, client-side form handling, keyboard focus management
+    (function(){
+      const toggle = document.getElementById('menu-toggle');
+      const navList = document.getElementById('nav-list');
+      const links = navList.querySelectorAll('a');
+
+      if(toggle && navList){
+        toggle.addEventListener('click', () => {
+          const shown = navList.classList.toggle('show');
+          toggle.setAttribute('aria-expanded', String(shown));
+        });
+      }
+
+      // close mobile menu on link click
+      links.forEach(a => a.addEventListener('click', () => {
+        if(navList.classList.contains('show')) navList.classList.remove('show');
+        if(toggle) toggle.setAttribute('aria-expanded', 'false');
+      }));
+
+      // simple smooth scrolling for in-page links
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          const target = document.querySelector(a.getAttribute('href'));
+          if(target){
+            e.preventDefault();
+            target.scrollIntoView({behavior:'smooth', block:'start'});
+            target.focus({preventScroll:true});
+          }
+        });
+      });
+
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      const mailBtn = document.getElementById('mailto');
+
+      if(mailBtn){
+        mailBtn.addEventListener('click', () => {
+          const subject = encodeURIComponent('Inquiry from portfolio');
+          const body = encodeURIComponent('Hi,\n\nI would like to connect with you regarding...');
+          // replace address below with your email
+          window.location.href = `mailto:yourname@example.com?subject=${subject}&body=${body}`;
+        });
+      }
+
+      if(form){
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          status.textContent = '';
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const message = document.getElementById('message').value.trim();
+          if(!name || !email || !message){
+            status.textContent = 'Please fill out all fields.';
+            return;
+          }
+          // Basic email pattern check
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if(!emailPattern.test(email)){
+            status.textContent = 'Please enter a valid email address.';
+            return;
+          }
+
+          // Demo: simulate sending (replace with real backend call / API)
+          try {
+            status.textContent = 'Sending…';
+            await new Promise(r => setTimeout(r, 800));
+            status.textContent = 'Thanks! Your message was sent (demo).';
+            form.reset();
+          } catch (err) {
+            status.textContent = 'Error sending message — try again later.';
+          }
+        });
+      }
+
+      // keyboard accessibility: allow Esc to close mobile nav
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape' && navList.classList.contains('show')){
+          navList.classList.remove('show');
+          if(toggle) toggle.setAttribute('aria-expanded','false');
+          toggle.focus();
+        }
+      });
